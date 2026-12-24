@@ -5,7 +5,6 @@ public class Song {
     private int duration;
     private Artist artist;
 
-    // Constructor
     public Song(String title, String genre, int duration, Artist artist) {
         this.title = title;
         this.genre = genre;
@@ -47,7 +46,6 @@ public class Song {
         this.artist = artist;
     }
 
-    // Display information
     public void displayInfo() {
         System.out.println("Song: " + title);
         System.out.println("Genre: " + genre);

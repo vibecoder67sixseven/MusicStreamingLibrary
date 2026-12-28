@@ -1,20 +1,22 @@
-public class Song {
+import java.util.Objects;
 
-    private String title;
+public class Song extends MusicEntity {
+
     private String genre;
-    private int duration;
-    private Artist artist;
+    private int duration; // in seconds
+    private final Artist artist;
 
     public Song(String title, String genre, int duration, Artist artist) {
-        this.title = title;
+        super(title);
+        checkDuration(duration);
         this.genre = genre;
         this.duration = duration;
         this.artist = artist;
     }
 
-    // Getters
+    // The title of a song is the name stored in the parent class
     public String getTitle() {
-        return title;
+        return getName();
     }
 
     public String getGenre() {
@@ -29,9 +31,8 @@ public class Song {
         return artist;
     }
 
-    // Setters
-    public void setTitle(String title) {
-        this.title = title;
+    public String getArtistName() {
+        return artist != null ? artist.getName() : "Unknown";
     }
 
     public void setGenre(String genre) {
@@ -39,17 +40,41 @@ public class Song {
     }
 
     public void setDuration(int duration) {
+        checkDuration(duration);
         this.duration = duration;
     }
 
-    public void setArtist(Artist artist) {
-        this.artist = artist;
+    private static void checkDuration(int duration) {
+        if (duration <= 0) {
+            throw new IllegalArgumentException("Duration must be positive");
+        }
     }
 
+    @Override
     public void displayInfo() {
-        System.out.println("Song: " + title);
+        System.out.println("Song: " + getTitle());
         System.out.println("Genre: " + genre);
         System.out.println("Duration: " + duration + " seconds");
-        System.out.println("Artist: " + (artist != null ? artist.getName() : "Unknown"));
+        System.out.println("Artist: " + getArtistName());
+    }
+
+    @Override
+    public String toString() {
+        return getTitle() + " by " + getArtistName() + " (" + genre + ", " + duration + " sec)";
+    }
+
+    // Two songs are equal if they have the same title and the same artist
+    @Override
+    public boolean equals(Object o) {
+        if (!super.equals(o)) {
+            return false;
+        }
+        Song other = (Song) o;
+        return Objects.equals(artist, other.artist);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), artist);
     }
 }

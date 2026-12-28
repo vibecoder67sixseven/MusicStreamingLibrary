@@ -1,36 +1,69 @@
-# Music Playlist Manager (Java)
+# Music Streaming Library
 
-A simple object-oriented Java project that manages songs, artists, and playlists. It demonstrates how multiple Java classes work together using object composition, encapsulation, and `ArrayList`.
+A Java console application that models a small music library with songs, artists and playlists. A playlist stores songs and can filter, search and sort them.
 
-## Project Structure
+## Classes
 
-- **`Artist.java`** – Stores artist details (`name`, `country`, `age`) with getters and `displayInfo()`.
-- **`Song.java`** – Stores song details (`title`, `genre`, `duration`) and holds a reference to an `Artist` object. Includes getters, setters, and `displayInfo()`.
-- **`Playlist.java`** – Manages a collection of `Song` objects using an `ArrayList`, with methods to add songs, display the playlist, and calculate total duration.
-- **`Main.java`** – Entry point that creates sample artists and songs, builds a playlist, calculates total duration, and compares songs and artists.
+| Class | Description |
+|---|---|
+| `MusicEntity` | Abstract parent class. Stores the name and declares `displayInfo()` |
+| `Artist` | Name, country and age |
+| `Song` | Title, genre, duration in seconds and artist |
+| `Playlist` | Name and a list of songs (the data pool) |
+| `Main` | Creates the objects and demonstrates all features |
 
-## Key Concepts Demonstrated
+```
+MusicEntity (abstract)
+├── Artist
+├── Song
+└── Playlist
+```
 
-- **Encapsulation:** Private fields with public getters and setters
-- **Constructors:** Initializing objects with required data
-- **Object Relationship (Composition):** Every `Song` is connected to an `Artist`
-- **Collections & Loops:** Storing songs in an `ArrayList` and iterating to sum durations
+A `Song` has an `Artist`, and a `Playlist` has a list of `Song` objects.
 
-## How to Run
+## OOP principles
 
-1. Open the project in **IntelliJ IDEA** (or any Java IDE).
-2. Run `Main.java`.
-3. View the output in the console.
+- **Abstraction:** `MusicEntity` is an abstract class with the abstract method `displayInfo()`.
+- **Encapsulation:** all fields are private. `setDuration()` accepts only positive values, and `getSongs()` returns a copy of the list.
+- **Inheritance:** `Artist`, `Song` and `Playlist` extend `MusicEntity`.
+- **Polymorphism:** `Main` calls `displayInfo()` on different objects in one loop, and each class prints its own details.
 
-## Sample Output
+## Working with data
 
-```text
-===== SONGS =====
-Song: Blinding Lights
-Genre: Pop
-Duration: 200 seconds
-Artist: The Weeknd
+| Operation | Methods in `Playlist` |
+|---|---|
+| Filtering | `filterByGenre()`, `filterByMaxDuration()` |
+| Searching | `findByTitle()`, `findByArtist()` |
+| Sorting | `sortByTitle()`, `sortByDuration()` |
 
-===== TOTAL DURATION =====
-Total duration: 634 seconds
-Total minutes: 10
+Filtering and sorting return new lists, so the original playlist order does not change.
+
+## Overridden methods
+
+- `toString()` returns a short text description of the object.
+- `equals()` compares objects by their content:
+  - songs by title and artist;
+  - artists by name and country;
+  - playlists by name.
+- `hashCode()` uses the same fields as `equals()`.
+
+`addSong()` uses `equals()` to avoid adding the same song twice.
+
+## How to run
+
+Open the project in IntelliJ IDEA and run `Main`, or use the terminal in the folder with the `.java` files:
+
+```
+javac *.java
+java Main
+```
+
+## Example output
+
+```
+===== SORTING =====
+By title:
+- Believer by Imagine Dragons (Rock, 204 sec)
+- Blinding Lights by The Weeknd (Pop, 200 sec)
+- Starboy by The Weeknd (Pop, 230 sec)
+```
